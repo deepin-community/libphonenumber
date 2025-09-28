@@ -46,8 +46,7 @@ namespace {
 // Converts UnicodeString 'source' to a UTF8-formatted std::string.
 string UnicodeStringToUtf8String(const UnicodeString& source) {
   string data;
-  StringByteSink sink(&data);
-  source.toUTF8(sink);
+  source.toUTF8String(data);
   return data;
 }
 
@@ -55,7 +54,7 @@ string UnicodeStringToUtf8String(const UnicodeString& source) {
 UnicodeString Utf8StringToUnicodeString(const string& source) {
   // Note that we don't use icu::StringPiece(const string&).
   return UnicodeString::fromUTF8(
-      icu::StringPiece(source.c_str(), source.size()));
+      icu::StringPiece(source.c_str(), static_cast<int>(source.size())));
 }
 
 }  // namespace
@@ -69,6 +68,11 @@ class IcuRegExpInput : public RegExpInput {
   explicit IcuRegExpInput(const string& utf8_input)
       : utf8_input_(Utf8StringToUnicodeString(utf8_input)),
         position_(0) {}
+
+
+  // This type is neither copyable nor movable.
+  IcuRegExpInput(const IcuRegExpInput&) = delete;
+  IcuRegExpInput& operator=(const IcuRegExpInput&) = delete;
 
   virtual ~IcuRegExpInput() {}
 
@@ -96,7 +100,6 @@ class IcuRegExpInput : public RegExpInput {
   UnicodeString utf8_input_;
   int position_;
 
-  DISALLOW_COPY_AND_ASSIGN(IcuRegExpInput);
 };
 
 // ICU implementation of the RegExp abstract class.
@@ -113,6 +116,10 @@ class IcuRegExp : public RegExp {
       utf8_regexp_.reset(NULL);
     }
   }
+
+  // This type is neither copyable nor movable.
+  IcuRegExp(const IcuRegExp&) = delete;
+  IcuRegExp& operator=(const IcuRegExp&) = delete; 
 
   virtual ~IcuRegExp() {}
 
@@ -145,7 +152,7 @@ class IcuRegExp : public RegExp {
     for (size_t i = 0; i < arraysize(matched_strings); ++i) {
       if (matched_strings[i]) {
         // Groups are counted from 1 rather than 0.
-        const int group_index = i + 1;
+        const int group_index = static_cast<int>(i + 1);
         if (group_index > matcher->groupCount()) {
           return false;
         }
@@ -224,8 +231,6 @@ class IcuRegExp : public RegExp {
 
  private:
   scoped_ptr<RegexPattern> utf8_regexp_;
-
-  DISALLOW_COPY_AND_ASSIGN(IcuRegExp);
 };
 
 RegExpInput* ICURegExpFactory::CreateInput(const string& utf8_input) const {

@@ -1,0 +1,23 @@
+From: Jochen Sprickerhof <jspricke@debian.org>
+Date: Thu, 24 Nov 2022 12:13:14 +0100
+Subject: Link geocoding-shared with phonenumber-shared
+Forwarded: not-needed
+
+---
+ cpp/CMakeLists.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/cpp/CMakeLists.txt b/cpp/CMakeLists.txt
+index 96def5c8f..b6866c8fa 100644
+--- a/cpp/CMakeLists.txt
++++ b/cpp/CMakeLists.txt
+@@ -493,7 +493,7 @@ if (BUILD_SHARED_LIBS)
+ 
+   if (BUILD_GEOCODER)
+     add_library (geocoding-shared SHARED ${GEOCODING_SOURCES})
+-    target_link_libraries (geocoding-shared ${LIBRARY_DEPS})
++    target_link_libraries (geocoding-shared ${LIBRARY_DEPS} phonenumber-shared)
+     target_include_directories(geocoding-shared PUBLIC $<INSTALL_INTERFACE:include>)
+     add_dependencies (geocoding-shared generate_geocoding_data)
+     add_dependencies (phonenumber-shared generate_geocoding_data)
+

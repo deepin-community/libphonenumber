@@ -1,3 +1,4 @@
-version=3
-https://github.com/googlei18n/libphonenumber/tags \
-  .*/libphonenumber/archive/.*?(\d[\d\.]+).*\.tar\.gz
+version=4
+opts="repacksuffix=+ds,dversionmangle=s/\+ds//,repack" \
+    https://github.com/googlei18n/libphonenumber/tags \
+    .*/libphonenumber/archive/.*?(\d[\d\.]+).*\.tar\.gz

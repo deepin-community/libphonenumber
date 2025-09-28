@@ -1,0 +1,20 @@
+# these file are only available as minified JavaScript
+libphonenumber source: source-is-missing [javascript/i18n/phonenumbers/metadata.js]
+libphonenumber source: source-is-missing [javascript/i18n/phonenumbers/metadatalite.js]
+libphonenumber source: source-is-missing [javascript/i18n/phonenumbers/shortnumbermetadata.js]
+libphonenumber source: source-contains-prebuilt-javascript-object [javascript/i18n/phonenumbers/demo-compiled.js]
+libphonenumber source: source-contains-prebuilt-javascript-object [javascript/i18n/phonenumbers/metadata.js]
+libphonenumber source: source-contains-prebuilt-javascript-object [javascript/i18n/phonenumbers/metadatalite.js]
+libphonenumber source: source-contains-prebuilt-javascript-object [javascript/i18n/phonenumbers/shortnumbermetadata.js]
+# geocoder and protobuf data
+libphonenumber source: very-long-line-length-in-source-file * [java/carrier/src/com/google/i18n/phonenumbers/carrier/data*
+libphonenumber source: very-long-line-length-in-source-file * [java/geocoder/src/com/google/i18n/phonenumbers/geocoding/data*
+libphonenumber source: very-long-line-length-in-source-file * [java/geocoder/src/com/google/i18n/phonenumbers/timezones/data/*
+libphonenumber source: very-long-line-length-in-source-file * [java/libphonenumber/test/com/google/i18n/phonenumbers/data*
+libphonenumber source: very-long-line-length-in-source-file * [java/libphonenumber/src/com/google/i18n/phonenumbers/data*
+libphonenumber source: very-long-line-length-in-source-file * [javascript/i18n/phonenumbers/demo-compiled.js*
+libphonenumber source: very-long-line-length-in-source-file * [javascript/i18n/phonenumbers/metadata.js*
+libphonenumber source: very-long-line-length-in-source-file * [javascript/i18n/phonenumbers/metadatalite.js*
+libphonenumber source: very-long-line-length-in-source-file * [javascript/i18n/phonenumbers/shortnumbermetadata.js*
+libphonenumber source: very-long-line-length-in-source-file * [resources/metadata/*
+libphonenumber source: very-long-line-length-in-source-file * [resources/timezones/map_data.txt*

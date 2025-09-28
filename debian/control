@@ -1,12 +1,15 @@
 Source: libphonenumber
 Priority: optional
-Maintainer: Deepin Developer <deepin-dev@deepin.org>
-Uploaders: Deepin Packages Builder <packages@deepin.org>
-Build-Depends: cdbs,
+Maintainer: Debian Java Maintainers <pkg-java-maintainers@lists.alioth.debian.org>
+Uploaders: Fredrik Roubert <roubert@google.com>
+Build-Depends:
   cmake,
-  debhelper (>= 11),
-  default-jdk | java-sdk,
+  debhelper-compat (= 13),
+  dh-sequence-javahelper,
+  default-jdk,
   default-jdk-doc,
+  dpkg-dev (>= 1.22.5),
+  libabsl-dev,
   libgtest-dev,
   libicu-dev,
   libprotobuf-dev,
@@ -15,6 +18,7 @@ Build-Depends: cdbs,
   protobuf-compiler,
   junit4,
   libbuild-helper-maven-plugin-java,
+  libgoogle-auto-value-java,
   libmaven-antrun-plugin-java,
   libmaven-assembly-plugin-java,
   libmaven-compiler-plugin-java,
@@ -23,25 +27,28 @@ Build-Depends: cdbs,
   libmaven-javadoc-plugin-java,
   libmaven-war-plugin-java,
   libmaven-bundle-plugin-java,
+  libmockito-java,
   libprotobuf-java,
-  libservlet3.1-java,
-  libservlet3.1-java-doc
-Standards-Version: 4.5.1
+  libservlet-api-java
+Standards-Version: 4.7.0
 Section: libs
 Homepage: https://github.com/googlei18n/libphonenumber/
-#Vcs-Browser
-#Vcs-Git
+Vcs-Browser: https://salsa.debian.org/debian/libphonenumber
+Vcs-Git: https://salsa.debian.org/debian/libphonenumber.git
+Rules-Requires-Root: no
+Description: parsing/formatting/validating phone numbers
+ Google's common C++ and Java library for parsing, formatting, storing and
+ validating international phone numbers.
 
 Package: libphonenumber8-java
 Section: java
 Architecture: all
-Conflicts: libphonenumber6-java, libphonenumber-java, libphonenumber7-java,
-Replaces: libphonenumber6-java, libphonenumber-java, libphonenumber7-java,
+Conflicts: libphonenumber7-java,
+Replaces: libphonenumber7-java,
 Depends: ${misc:Depends}, ${maven:Depends}
 Recommends: ${maven:OptionalDepends}
-Description: parsing/formatting/validating phone numbers - java
- Google's common C++ and Java library for parsing, formatting, storing and
- validating international phone numbers.
+Description: ${source:Synopsis} - java
+ ${source:Extended-Description}
  .
  This package contains the runtime library JARs for Java users.
 
@@ -49,16 +56,15 @@ Package: libphonenumber-dev
 Section: libdevel
 Architecture: any
 Multi-Arch: same
-Conflicts: libphonenumber6-dev
-Replaces: libphonenumber6-dev
 Depends: libphonenumber8 (= ${binary:Version}),
   libgeocoding8 (= ${binary:Version}),
   ${misc:Depends},
   ${protobuf:API},
-  libboost-thread-dev,   
-Description: parsing/formatting/validating phone numbers - development files
- Google's common C++ and Java library for parsing, formatting, storing and
- validating international phone numbers.
+  libboost-thread-dev,
+  libabsl-dev,
+  libicu-dev,
+Description: ${source:Synopsis} - development files
+ ${source:Extended-Description}
  .
  This package contains the static libraries and include files.
 
@@ -66,12 +72,20 @@ Package: libphonenumber8
 Architecture: any
 Pre-Depends: ${misc:Pre-Depends}
 Depends: ${shlibs:Depends}, ${misc:Depends}
+Provides: ${libphonenumber:Provides}
 Multi-Arch: same
-Description: parsing/formatting/validating phone numbers
- Google's common C++ and Java library for parsing, formatting, storing and
- validating international phone numbers.
+Description: ${source:Synopsis}
+ ${source:Extended-Description}
  .
  This package contains the runtime libraries for C++ users.
+
+Package: libphonenumber-data
+Architecture: all
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: ${source:Synopsis} - data files
+ .
+ This package provides the data files for libphonenumber,
+ such as carrier files.
 
 Package: libgeocoding8
 Architecture: any
@@ -82,5 +96,5 @@ Description: geocoding phone numbers
  Google's library for geocoding phone international phone numbers.
  .
  This package contains the runtime libraries which can be used to geocode phone
- numbers. This means obtaining a desciption (for example of the location) of a
+ numbers. This means obtaining a description (for example of the location) of a
  given phone number.

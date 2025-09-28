@@ -1,0 +1,7 @@
+cpp/src/phonenumbers/geocoding/geocoding_data.cc
+cpp/src/phonenumbers/phonemetadata.pb.cc
+cpp/src/phonenumbers/phonemetadata.pb.h
+cpp/src/phonenumbers/phonenumber.pb.cc
+cpp/src/phonenumbers/phonenumber.pb.h
+cpp/test/phonenumbers/geocoding/geocoding_test_data.cc
+tools/java/cpp-build/generated/

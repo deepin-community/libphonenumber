@@ -1,6 +1,13 @@
+Description: <short description, required>
+Author: Markus Koschany <apo@debian.org> 
+Bug: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=828748
+Forwarded: not-needed
+Last-Update: 2024-12-07
+---
+This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 --- a/tools/cpp/src/cpp-build/generate_geocoding_data.cc
 +++ b/tools/cpp/src/cpp-build/generate_geocoding_data.cc
-@@ -88,6 +88,7 @@ class DirEntry {
+@@ -91,6 +91,7 @@
  
    const std::string& name() const { return name_; }
    DirEntryKinds kind() const { return kind_; }
@@ -8,7 +15,7 @@
  
   private:
    std::string name_;
-@@ -115,6 +116,7 @@ bool ListDirectory(const string& path, v
+@@ -118,6 +119,7 @@
      errno = 0;
      entry = readdir(dir);
      if (entry == NULL) {
@@ -16,7 +23,7 @@
        return errno == 0;
      }
      if (strcmp(entry->d_name, ".") == 0 || strcmp(entry->d_name, "..") == 0) {
-@@ -122,6 +124,7 @@ bool ListDirectory(const string& path, v
+@@ -125,6 +127,7 @@
      }
      const string entry_path = path + "/" + entry->d_name;
      if (stat(entry_path.c_str(), &entry_stat)) {

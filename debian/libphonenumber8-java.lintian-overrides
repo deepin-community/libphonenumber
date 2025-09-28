@@ -1,0 +1,1 @@
+libphonenumber8-java: jar-contains-source com/google/i18n/phonenumbers/*.java [usr/share/java/java-build-1.0-SNAPSHOT.jar]

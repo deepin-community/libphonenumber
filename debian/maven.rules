@@ -28,4 +28,3 @@ com.googlecode.libphonenumber libphonenumber-parent pom s/6\..*/6.x/ * *
 com.googlecode.libphonenumber libphonenumber jar s/6\..*/6.x/ * *
 com.googlecode.libphonenumber prefixmapper jar s/2\..*/2.x/ * *
 junit junit jar s/4\..*/4.x/ * *
-javax.servlet s/servlet-api/javax.servlet-api/ * s/.*/3.1/ * *
